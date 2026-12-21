@@ -99,7 +99,7 @@ Raw results only; interpretation belongs to step 5.
 ## Step 5a: results tables and figures
 
 - `R/06_results.R` first checks that the saved models and tables agree, then writes
-  nine tables (`output/tables/tbl-*.html` and `.rds`) and five figures
+  ten tables (`output/tables/tbl-*.html` and `.rds`) and five figures
   (`output/figures/fig-*.png`). Labels and captions are in `output/captions.csv`.
 - The `.rds` tables have no title, so Quarto can add the caption itself.
 - `docs/04_results.md` describes each item in numbers only.
@@ -135,6 +135,9 @@ Raw results only; interpretation belongs to step 5.
 - The report states that no rows were planted and that the parameters were not changed.
 - A clean copy without `data/` or `output/` was rebuilt with the README commands. The
   data, tables and figures matched.
+- Robust (HC3) standard errors were added to show one planned remedy (scripts 05 and 06,
+  section 5.4 of the report). They matched a direct calculation from the HC3 formula and
+  changed no conclusion. The main results keep the usual standard errors.
 - After any change, rerun the scripts and `quarto render`, then update the published page.
 - The lecturer's brief (`.docx`) is left out of the repository. The rendered HTML is included,
   so render before each commit that changes the report.

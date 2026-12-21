@@ -7,6 +7,7 @@
 "tbl-stratified","table","Physical activity slope in each obesity group, and the obesity gap in quality of life at three activity levels.","output/tables/tbl-stratified.rds"
 "tbl-influence","table","The 98 rows that cross at least one influence cut-off, ordered by the number of breaches across Models 1 and 2.","output/tables/tbl-influence.rds"
 "tbl-sensitivity","table","Coefficients of both models with and without the four ceiling rows.","output/tables/tbl-sensitivity.rds"
+"tbl-robust","table","Both models with the usual and the robust (HC3) standard errors.","output/tables/tbl-robust.rds"
 "tbl-truth","table","Estimates compared with the true parameters used in the simulation.","output/tables/tbl-truth.rds"
 "fig-eda","figure","Exploratory plots. A-C: histograms, with the median as a dashed line. D: number of people in each obesity group. E-G: box plots by obesity group, with individual values. H-J: scatter plots of each pair of continuous variables, with a fitted line and 95% confidence band per group. Blue circles: not obese. Orange triangles: obese.","output/figures/fig-eda.png"
 "fig-interaction","figure","Predicted quality of life by physical activity and obesity group, from Model 2, with 95% confidence bands. Years working is held at its mean (16.1 years). Each line covers the activity range observed in its group.","output/figures/fig-interaction.png"

@@ -47,6 +47,7 @@ influence   <- read_table("diag_influence_values.csv")
 flagged     <- read_table("diag_flagged_ids.csv")
 flag_counts <- read_table("diag_flag_counts.csv")
 sensitivity <- read_table("diag_sensitivity.csv")
+robust      <- read_table("diag_robust.csv")
 cutoffs     <- read_table("diag_cutoffs.csv")
 vif_table   <- read_table("diag_vif.csv")
 tests       <- read_table("diag_tests.csv")
@@ -481,6 +482,29 @@ sensitivity_table <- sensitivity |>
 save_table(
   sensitivity_table, "tbl-sensitivity",
   "Coefficients of both models with and without the four ceiling rows."
+)
+
+## tbl-robust
+
+robust_table <- robust |>
+  transmute(
+    model, term = unname(term_labels[term]), b = num(b),
+    se_usual = num(usual_se, 3), p_usual = pval(usual_p),
+    se_hc3 = num(hc3_se, 3), ci_hc3 = ci(hc3_ci_low, hc3_ci_high),
+    p_hc3 = pval(hc3_p), change = paste0(num(se_change_percent, 1), "%")
+  ) |>
+  gt(groupname_col = "model") |>
+  tab_spanner("Usual", c(se_usual, p_usual)) |>
+  tab_spanner("Robust (HC3)", c(se_hc3, ci_hc3, p_hc3)) |>
+  cols_label(term = "Term", b = "b", se_usual = "SE", p_usual = "p",
+             se_hc3 = "SE", ci_hc3 = "95% CI", p_hc3 = "p",
+             change = "Change in SE") |>
+  cols_align("center", columns = -c(model, term)) |>
+  tab_footnote("The coefficients (b) are the same with both methods.") |>
+  tab_footnote(ref_note)
+save_table(
+  robust_table, "tbl-robust",
+  "Both models with the usual and the robust (HC3) standard errors."
 )
 
 ## tbl-truth

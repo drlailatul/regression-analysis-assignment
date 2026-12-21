@@ -82,6 +82,14 @@ Without the four ceiling rows (n = 396), the Model 1 coefficients changed by −
 p-values stayed below 0.05. In Model 2 the interaction changed from −0.48 (p = 0.442)
 to −0.29 (p = 0.638).
 
+### tbl-robust
+
+*Both models with the usual and the robust (HC3) standard errors.*
+
+The HC3 standard errors differed from the usual ones by −5.9% to +5.5%. No p-value
+crossed 0.05: the largest in Model 1 was 0.004 (years working), and the interaction in
+Model 2 had p = 0.426.
+
 ### tbl-truth
 
 *Estimates compared with the true parameters used in the simulation.*

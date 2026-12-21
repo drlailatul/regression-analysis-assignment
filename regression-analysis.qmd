@@ -58,6 +58,7 @@ counts      <- read_tbl("diag_flag_counts.csv")
 cutoffs     <- read_tbl("diag_cutoffs.csv")
 flagged     <- read_tbl("diag_flagged_ids.csv")
 sens        <- read_tbl("diag_sensitivity.csv")
+robust      <- read_tbl("diag_robust.csv")
 practical   <- read_tbl("interp_practical_scale.csv")
 sources     <- read_tbl("interp_confounding_sources.csv")
 recovery    <- read_tbl("interp_recovery.csv")
@@ -94,6 +95,7 @@ dc  <- function(q) design$average[design$quantity == q]
 pr  <- function(t) practical[practical$term == t, ]
 rc  <- function(q) recovery[recovery$quantity == q, ]
 sn  <- function(m, t) sens[sens$model == m & sens$term == t, ]
+rb  <- function(m, t) robust[robust$model == m & robust$term == t, ]
 src <- function(t, a) sources[sources$term == t & sources$adjusted_for == a, ]
 gp  <- function(v) group_p$p[group_p$variable == v]
 ex  <- function(m, q) extra$value[extra$model == m & extra$quantity == q]
@@ -116,7 +118,8 @@ pic  <- function(label) {
 script <- function(name) readLines(file.path("R", name), encoding = "UTF-8")
 
 # The narrative below assumes this outcome; stop if the results ever change
-stopifnot(m2(int_term)$p >= 0.05, all(adjusted$p[adjusted$model == "Model 1"] < 0.05))
+stopifnot(m2(int_term)$p >= 0.05, all(adjusted$p[adjusted$model == "Model 1"] < 0.05),
+          all((robust$usual_p < 0.05) == (robust$hc3_p < 0.05)))
 ```
 
 ::: {.callout-note appearance="simple"}
@@ -476,9 +479,33 @@ non-significant (`r pv(sn("Model 2", int_term)$no_ceiling_p)`). In addition, rem
 one person at a time never moved a Model 1 slope coefficient across *p* = 0.05. The main
 conclusions therefore do not depend on a few observations, and no row was removed.
 
-**Remedial measures.** None was needed. Had the assumptions failed, the planned responses
-were a quadratic or spline term for curvature, robust (HC3) standard errors for unequal
-variance, and bootstrap confidence intervals for marked non-normality.
+### Remedial measures {#sec-remedy}
+
+No remedy was needed, because no assumption was clearly violated. The planned responses
+were:
+
+- a quadratic or spline term for curvature;
+- robust (HC3) standard errors for unequal variance; and
+- bootstrap confidence intervals for marked non-normality.
+
+The second was applied to both models as a demonstration. HC3 standard errors do not
+assume equal variance. They leave the coefficients unchanged and affect only the standard
+errors, confidence intervals and *p*-values.
+
+```{r}
+#| label: tbl-robust
+#| tbl-cap: !expr cap("tbl-robust")
+show("tbl-robust")
+```
+
+In @tbl-robust, no standard error changed by more than
+`r num(max(abs(robust$se_change_percent)), 1)`%, and no result crossed *p* = 0.05. In
+Model 1, years working (`r pv(rb("Model 1", "years_working")$hc3_p)`), physical activity
+(`r pv(rb("Model 1", "phys_activity")$hc3_p)`) and obesity
+(`r pv(rb("Model 1", "obesityobese")$hc3_p)`) stayed significant. The interaction in
+Model 2 stayed non-significant (`r pv(rb("Model 2", int_term)$hc3_p)`). The conclusions
+therefore do not depend on the equal-variance assumption. The usual standard errors are
+kept for the main results, because that assumption was met.
 
 ```{r}
 #| label: code-diagnostics

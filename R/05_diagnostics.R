@@ -151,6 +151,28 @@ side_by_side <- function(reduced_ids, reduced_label) {
 sensitivity <- side_by_side(ceiling_ids, "no_ceiling")
 save_table(sensitivity, "diag_sensitivity.csv")
 
+# Remedy planned in docs/03_assume.md for unequal variance: HC3 standard errors.
+# The variance looks equal here, so this shows whether the conclusions would hold
+# without that assumption. The coefficients themselves do not change.
+robust <- lapply(names(models), \(m) {
+  fit <- models[[m]]
+  usual <- summary(fit)$coefficients
+  hc3_se <- sqrt(diag(car::hccm(fit, type = "hc3")))
+  t_crit <- qt(0.975, df.residual(fit))
+  data.frame(
+    model = m, term = rownames(usual), b = usual[, "Estimate"],
+    usual_se = usual[, "Std. Error"], usual_p = usual[, "Pr(>|t|)"],
+    hc3_se = hc3_se,
+    hc3_ci_low = usual[, "Estimate"] - t_crit * hc3_se,
+    hc3_ci_high = usual[, "Estimate"] + t_crit * hc3_se,
+    hc3_p = 2 * pt(-abs(usual[, "Estimate"] / hc3_se), df.residual(fit)),
+    row.names = NULL
+  )
+}) |>
+  bind_rows() |>
+  mutate(se_change_percent = 100 * (hc3_se - usual_se) / usual_se)
+save_table(robust, "diag_robust.csv")
+
 # CAUTION ONLY. Removing every flagged point deletes the people who fit least
 # well, which makes residuals and p-values look better than they should.
 caution <- side_by_side(flagged$id, "no_flagged")
@@ -296,6 +318,7 @@ show_table("Flagged ids", select(flagged, id, qol, years_working,
                                  m1_dfbetas, m2_cook, m2_leverage, m2_dfbetas,
                                  n_breaches, ceiling_row))
 show_table("Sensitivity: without the 4 ceiling rows", sensitivity)
+show_table("Remedy: robust (HC3) standard errors", robust)
 show_table("Caution only: without every flagged row", caution)
 cat("\nIndependence: each row is a different simulated person, drawn separately,",
     "with no\nrepeated measurements or clusters, so the errors are independent",
