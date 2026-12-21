@@ -132,7 +132,84 @@ p_interaction <- adjusted_table |>
 final_model <- if (p_interaction < alpha) "Model 2" else "Model 1"
 
 
-# 6. Estimates against the true values ----------------------------------------
+# 6. Prediction error by cross-validation -------------------------------------
+
+# In-sample R-squared cannot fall when a term is added, so the models are also
+# compared on people left out of the fit. Repeating the 10 folds averages out
+# the luck of one split. Every model gets the same folds. The seed only places
+# people in folds; it is not used for the data.
+set.seed(20261221)
+n_folds <- 10
+n_repeats <- 100
+n <- nrow(qol_clean)
+
+cv_formulas <- list(
+  "Mean only" = qol ~ 1,
+  "Model 1" = formula(model_1),
+  "Model 2" = formula(model_2)
+)
+folds <- replicate(n_repeats, sample(rep(seq_len(n_folds), length.out = n)))
+
+cv_one_repeat <- function(form, fold) {
+  predicted <- numeric(n)
+  for (k in seq_len(n_folds)) {
+    held_out <- fold == k
+    fit_k <- lm(form, data = qol_clean[!held_out, ])
+    predicted[held_out] <- predict(fit_k, qol_clean[held_out, ])
+  }
+  error <- qol_clean$qol - predicted
+  c(rmse = sqrt(mean(error^2)), mae = mean(abs(error)),
+    r_squared = 1 - sum(error^2) / sum((qol_clean$qol - mean(qol_clean$qol))^2))
+}
+cv_runs <- lapply(cv_formulas, \(form) {
+  as.data.frame(t(apply(folds, 2, \(fold) cv_one_repeat(form, fold))))
+})
+
+crossval <- lapply(cv_runs, \(run) {
+  data.frame(cv_rmse = mean(run$rmse), cv_mae = mean(run$mae),
+             cv_r_squared = mean(run$r_squared),
+             # Repeats in which this model predicted better than Model 1
+             beats_model_1 = sum(run$rmse < cv_runs[["Model 1"]]$rmse))
+}) |>
+  bind_rows(.id = "model") |>
+  mutate(
+    in_sample_rmse = sapply(cv_formulas, \(form) {
+      sqrt(mean(resid(lm(form, data = qol_clean))^2))
+    }),
+    folds = n_folds, repeats = n_repeats
+  )
+save_table(crossval, "model_crossval.csv")
+
+
+# 7. Contribution of each covariate to R-squared, Model 1 ---------------------
+
+# The covariates are correlated, so a covariate's share depends on when it
+# enters. Three versions are given: alone, added last, and the average over all
+# six orders of entry. Only the averages add up to the full R-squared.
+covariates <- c("years_working", "phys_activity", "obesity")
+r2_of <- function(vars) {
+  if (length(vars) == 0) return(0)
+  summary(lm(reformulate(vars, "qol"), data = qol_clean))$r.squared
+}
+orders <- expand.grid(rep(list(covariates), 3), stringsAsFactors = FALSE)
+orders <- orders[apply(orders, 1, \(o) !anyDuplicated(o)), ]
+
+contribution <- lapply(covariates, \(v) {
+  gains <- apply(orders, 1, \(o) {
+    before <- o[seq_len(match(v, o) - 1)]
+    r2_of(c(before, v)) - r2_of(before)
+  })
+  data.frame(term = v, alone = r2_of(v),
+             added_last = r2_of(covariates) - r2_of(setdiff(covariates, v)),
+             average = mean(gains))
+}) |>
+  bind_rows() |>
+  mutate(share_percent = 100 * average / r2_of(covariates))
+stopifnot(all.equal(sum(contribution$average), summary(model_1)$r.squared))
+save_table(contribution, "model_r2_contribution.csv")
+
+
+# 8. Estimates against the true values ----------------------------------------
 
 true_parameters <- read.csv("data/raw/true_parameters.csv") |>
   select(term, true_value)
@@ -164,7 +241,7 @@ stopifnot(!anyNA(truth_comparison$true_value))
 save_table(truth_comparison, "model_truth_comparison.csv")
 
 
-# 7. Save the models ----------------------------------------------------------
+# 9. Save the models ----------------------------------------------------------
 
 saveRDS(
   list(crude = crude, model_1 = model_1, model_2 = model_2,
@@ -173,7 +250,7 @@ saveRDS(
 )
 
 
-# 8. Print --------------------------------------------------------------------
+# 10. Print --------------------------------------------------------------------
 
 options(width = 150, digits = 4)
 show_table <- function(title, x) {
@@ -187,6 +264,8 @@ show_table("Confounding", confounding)
 print(model_comparison)
 show_table("Activity slopes", activity_slopes)
 show_table("Obesity gap", obesity_gap)
+show_table("Cross-validation", crossval)
+show_table("Contribution to R-squared, Model 1", contribution)
 show_table("Against the truth", truth_comparison)
 cat(sprintf("\nInteraction p = %.4f, so the final model is %s.\n",
             p_interaction, final_model))

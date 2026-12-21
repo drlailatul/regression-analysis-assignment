@@ -43,6 +43,8 @@ adjusted    <- read_table("model_adjusted.csv")
 slopes      <- read_table("model_activity_slopes.csv")
 gaps        <- read_table("model_obesity_gap.csv")
 truth       <- read_table("model_truth_comparison.csv")
+crossval    <- read_table("model_crossval.csv")
+contribution <- read_table("model_r2_contribution.csv")
 influence   <- read_table("diag_influence_values.csv")
 flagged     <- read_table("diag_flagged_ids.csv")
 flag_counts <- read_table("diag_flag_counts.csv")
@@ -379,6 +381,50 @@ model_compare <- data.frame(
                cells_column_labels(f))
 save_table(model_compare, "tbl-modelcompare",
            "Comparison of the models without and with the interaction.")
+
+## tbl-crossval
+
+crossval_table <- crossval |>
+  transmute(
+    model = c("Mean only (no covariates)", "Model 1: main effects",
+              "Model 2: with interaction"),
+    in_rmse = num(in_sample_rmse, 3), rmse = num(cv_rmse, 3),
+    mae = num(cv_mae, 3), r2 = num(cv_r_squared, 3)
+  ) |>
+  gt() |>
+  tab_spanner("Cross-validated", c(rmse, mae, r2)) |>
+  cols_label(model = "Model", in_rmse = "In-sample RMSE", rmse = "RMSE",
+             mae = "MAE", r2 = "R\u00b2") |>
+  cols_align("center", columns = -model) |>
+  tab_footnote(paste(
+    "RMSE = root mean squared error; MAE = mean absolute error, both in QoL",
+    "points. Lower is better."
+  )) |>
+  tab_footnote(sprintf(
+    "Averages over %d repeats of %d-fold cross-validation, with the same folds for every model.",
+    crossval$repeats[1], crossval$folds[1]
+  ))
+save_table(crossval_table, "tbl-crossval",
+           "Prediction error for people left out of the model fit.")
+
+## tbl-contribution
+
+contribution_table <- contribution |>
+  transmute(term = c("Years working", "Physical activity", "Obesity"),
+            alone = num(alone, 3), added_last = num(added_last, 3),
+            average = num(average, 3),
+            share = paste0(num(share_percent, 1), "%")) |>
+  gt() |>
+  cols_label(term = "Covariate", alone = "Alone", added_last = "Added last",
+             average = "Average over all orders",
+             share = "Share of model R\u00b2") |>
+  cols_align("center", columns = -term) |>
+  tab_footnote(sprintf(
+    "The averages add up to the R\u00b2 of Model 1 (%s). The other two columns need not.",
+    num(sum(contribution$average), 3)
+  ))
+save_table(contribution_table, "tbl-contribution",
+           "Contribution of each covariate to the R\u00b2 of Model 1.")
 
 ## tbl-stratified
 

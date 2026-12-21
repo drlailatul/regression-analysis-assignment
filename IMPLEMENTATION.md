@@ -138,6 +138,12 @@ Raw results only; interpretation belongs to step 5.
 - Robust (HC3) standard errors were added to show one planned remedy (scripts 05 and 06,
   section 5.4 of the report). They matched a direct calculation from the HC3 formula and
   changed no conclusion. The main results keep the usual standard errors.
+- A fuller comparison of the models was added after Model 1 had been chosen: AIC and BIC,
+  repeated 10-fold cross-validation, and the contribution of each covariate to R² (scripts
+  04 and 06, Part C). It supports Model 1. The values were confirmed by exact leave-one-out
+  errors, a second seed and separate formulas.
+- `manifest.json` is used by Posit Connect Cloud and holds a checksum of each file. Update it
+  whenever the report, scripts, data or outputs change.
 - After any change, rerun the scripts and `quarto render`, then update the published page.
 - The lecturer's brief (`.docx`) is left out of the repository. The rendered HTML is included,
   so render before each commit that changes the report.

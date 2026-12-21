@@ -53,6 +53,20 @@ Adding the interaction gave F(1, 395) = 0.59, p = 0.442. R² was 0.3053 without 
 0.3063 with it, and adjusted R² was 0.3000 and 0.2993. Under the rule recorded
 before fitting (keep the interaction only if p < 0.05), Model 1 is the final model.
 
+### tbl-crossval
+
+*Prediction error for people left out of the model fit.*
+
+Over 100 repeats of 10-fold cross-validation, RMSE was 10.316 for Model 1 and 10.334 for
+Model 2 (12.280 when predicting the mean). Model 2 was better in 2 of the 100 repeats.
+
+### tbl-contribution
+
+*Contribution of each covariate to the R² of Model 1.*
+
+Averaged over all orders of entry, physical activity accounted for 64% of the R², obesity
+for 29% and years working for 7%.
+
 ### tbl-stratified
 
 *Physical activity slope in each obesity group, and the obesity gap in quality of

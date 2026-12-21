@@ -46,6 +46,8 @@ confounding <- read_tbl("model_confounding.csv")
 slopes      <- read_tbl("model_activity_slopes.csv")
 gaps        <- read_tbl("model_obesity_gap.csv")
 truth       <- read_tbl("model_truth_comparison.csv")
+crossval    <- read_tbl("model_crossval.csv")
+r2_share    <- read_tbl("model_r2_contribution.csv")
 descr       <- read_tbl("summary_continuous.csv")
 ob_n        <- read_tbl("summary_obesity.csv")
 correl      <- read_tbl("correlation_pairs.csv")
@@ -102,6 +104,8 @@ ex  <- function(m, q) extra$value[extra$model == m & extra$quantity == q]
 sl  <- function(g) slopes[slopes$obesity == g, ]
 gap <- function(a) gaps[gaps$phys_activity == a, ]
 tc  <- function(t) truth[truth$model == "Model 2" & truth$term == t, ]
+cv  <- function(m) crossval[crossval$model == m, ]
+ctr <- function(t) r2_share[r2_share$term == t, ]
 f_text <- function(m) {
   x <- fm(m)
   sprintf("*F*(%d, %d) = %.1f, %s", x$df1, x$df2, x$f, pv(x$p))
@@ -119,7 +123,9 @@ script <- function(name) readLines(file.path("R", name), encoding = "UTF-8")
 
 # The narrative below assumes this outcome; stop if the results ever change
 stopifnot(m2(int_term)$p >= 0.05, all(adjusted$p[adjusted$model == "Model 1"] < 0.05),
-          all((robust$usual_p < 0.05) == (robust$hc3_p < 0.05)))
+          all((robust$usual_p < 0.05) == (robust$hc3_p < 0.05)),
+          cv("Model 1")$cv_rmse < cv("Model 2")$cv_rmse,
+          all(r2_share$alone > r2_share$added_last))
 ```
 
 ::: {.callout-note appearance="simple"}
@@ -390,6 +396,54 @@ Adding the interaction did not improve the model (`r cmp_f`; @tbl-modelcompare).
 rose by `r num(diff(fit$r_squared), 3)`, and adjusted *R*² fell from
 `r num(fm("Model 1")$adj_r_squared, 4)` to `r num(fm("Model 2")$adj_r_squared, 4)`. Under
 the rule above, **Model 1 is the final model**.
+
+The information criteria agree: AIC was `r num(fm("Model 1")$AIC, 1)` for Model 1 and
+`r num(fm("Model 2")$AIC, 1)` for Model 2, and BIC was `r num(fm("Model 1")$BIC, 1)` and
+`r num(fm("Model 2")$BIC, 1)`. Lower values are better, and BIC penalises the extra term
+more heavily.
+
+These measures use the same people to fit and to judge the models. As a further check,
+added after the final model had been chosen, both models were compared by 10-fold
+cross-validation: each person's QoL was predicted from a model fitted without that
+person's fold, and the procedure was repeated `r cv("Model 1")$repeats` times.
+
+```{r}
+#| label: tbl-crossval
+#| tbl-cap: !expr cap("tbl-crossval")
+show("tbl-crossval")
+```
+
+In @tbl-crossval, the interaction lowered the error slightly in the sample but not for
+people left out of the fit. Model 2 had the lower cross-validated RMSE in only
+`r cv("Model 2")$beats_model_1` of the `r cv("Model 2")$repeats` repeats, although the
+average difference was tiny (`r num(cv("Model 2")$cv_rmse - cv("Model 1")$cv_rmse, 2)`
+points). The interaction therefore adds complexity without better prediction. The
+cross-validated *R*² of Model 1 (`r num(cv("Model 1")$cv_r_squared, 3)`) was close to its
+in-sample value (`r num(fm("Model 1")$r_squared, 3)`), so there is little sign of
+overfitting. Compared with predicting the mean for everyone, Model 1 reduced the RMSE by
+`r num(100 * (1 - cv("Model 1")$cv_rmse / cv("Mean only")$cv_rmse), 0)`%. A typical error
+of about `r num(cv("Model 1")$cv_rmse, 0)` points remains, which is large for predicting
+an individual.
+
+### Contribution of each covariate
+
+```{r}
+#| label: tbl-contribution
+#| tbl-cap: !expr cap("tbl-contribution")
+show("tbl-contribution")
+```
+
+@tbl-contribution splits the *R*² of Model 1 between the covariates. They are correlated,
+so the share of each depends on the order in which they enter; the average over all orders
+avoids choosing one. Physical activity accounted for about
+`r num(ctr("phys_activity")$share_percent, 0)`% of the explained variation, obesity for
+`r num(ctr("obesity")$share_percent, 0)`% and years working for
+`r num(ctr("years_working")$share_percent, 0)`%. Years working was statistically
+significant but added only `r num(100 * ctr("years_working")$added_last, 1)` percentage
+points to *R*² when entered last. Each covariate explained more alone than when added
+last, because part of what it explains is shared with the others. These shares describe
+this simulated sample. They depend on how widely each covariate varies and do not measure
+causal importance.
 
 ```{r}
 #| label: code-models
@@ -703,7 +757,8 @@ generated the data.
 Higher physical activity was associated with higher QoL, while obesity and more years of
 working were associated with lower QoL, after adjustment for each other. The differences for
 physical activity and obesity were large enough to be of practical interest, whereas the
-difference for years working was small. There was no significant evidence that obesity
+difference for years working was small. Physical activity
+accounted for the largest part of the explained variation. There was no significant evidence that obesity
 modified the association between physical activity and QoL, so the main-effects model was
 retained. Because the simulation did contain an interaction, this result also shows that a
 non-significant finding in one sample does not prove that an effect is absent.

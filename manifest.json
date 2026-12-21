@@ -3322,7 +3322,7 @@
       "checksum": "9a493b9046b90f074bde5d7c87f85896"
     },
     "output/captions.csv": {
-      "checksum": "d745781b18520e2399d204a9244b2145"
+      "checksum": "7a7adc7901e988e53dd08da301bc0daa"
     },
     "output/figures/01_histograms.png": {
       "checksum": "7031109c27baaf5b9ca8ebc43625673a"
@@ -3456,6 +3456,9 @@
     "output/tables/model_confounding.csv": {
       "checksum": "4569e039ccc2387c35a2f04846a11058"
     },
+    "output/tables/model_crossval.csv": {
+      "checksum": "8b8d6e09d31dd4ef868c5de5f3c96bf1"
+    },
     "output/tables/model_crude.csv": {
       "checksum": "a0d533f64ef5c500e27e677ac8c491bc"
     },
@@ -3464,6 +3467,9 @@
     },
     "output/tables/model_obesity_gap.csv": {
       "checksum": "231945b8b28bc6fd3f3c6dcb8442155a"
+    },
+    "output/tables/model_r2_contribution.csv": {
+      "checksum": "1f7e62ca206e6137f011e81d273e5552"
     },
     "output/tables/model_truth_comparison.csv": {
       "checksum": "b740e68946dd8f52b1990df98386e7e4"
@@ -3483,11 +3489,23 @@
     "output/tables/tbl-assumptions.rds": {
       "checksum": "272ed284d7f2e37d4faee8531a9ae488"
     },
+    "output/tables/tbl-contribution.html": {
+      "checksum": "de1a2fdbf990225fb7968796d0a35f62"
+    },
+    "output/tables/tbl-contribution.rds": {
+      "checksum": "5615e19d0ba11f3f18f541050902a85f"
+    },
     "output/tables/tbl-correlation.html": {
       "checksum": "c2b5634363adfa6a25d53d5b01fa40e2"
     },
     "output/tables/tbl-correlation.rds": {
       "checksum": "1f2874d51cc399a582e22ab1c0457f42"
+    },
+    "output/tables/tbl-crossval.html": {
+      "checksum": "7b83820b147eb856d3a27f204e0dde88"
+    },
+    "output/tables/tbl-crossval.rds": {
+      "checksum": "3f14f095c555ff85d221e9a8f1a6b7a3"
     },
     "output/tables/tbl-descriptive.html": {
       "checksum": "a7160dedfa556ae480d2b8f32c274caa"
@@ -3550,13 +3568,13 @@
       "checksum": "fb955a47044f3585ab3d262cffec5d1c"
     },
     "R/04_models.R": {
-      "checksum": "08145e8ff6b0a4d5ba6aa6af36d3e933"
+      "checksum": "45fa51538614bdcb12f5c1f820620d08"
     },
     "R/05_diagnostics.R": {
       "checksum": "c2f842cca5dc19f31278db877b0f5724"
     },
     "R/06_results.R": {
-      "checksum": "520175f313883716cb39525c6e7eae2f"
+      "checksum": "f50ef9e9acc9369676f75d702b7f096e"
     },
     "R/07_interpretation_numbers.R": {
       "checksum": "f1a1f2b9db292e7e4a6a586f62cf4e6f"
@@ -3565,7 +3583,7 @@
       "checksum": "25a92bc5441e7872b17a81019183283b"
     },
     "regression-analysis.qmd": {
-      "checksum": "99c1032f3937a1f0b403143bc6f75e17"
+      "checksum": "886d40e956871cd618ff5798e101149e"
     }
   },
   "users": null

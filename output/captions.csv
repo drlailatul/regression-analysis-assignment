@@ -4,6 +4,8 @@
 "tbl-assumptions","table","Checks of the linear regression assumptions for Models 1 and 2.","output/tables/tbl-assumptions.rds"
 "tbl-regression","table","Linear regression of quality of life: crude associations, Model 1 (main effects) and Model 2 (with the interaction). n = 400.","output/tables/tbl-regression.rds"
 "tbl-modelcompare","table","Comparison of the models without and with the interaction.","output/tables/tbl-modelcompare.rds"
+"tbl-crossval","table","Prediction error for people left out of the model fit.","output/tables/tbl-crossval.rds"
+"tbl-contribution","table","Contribution of each covariate to the R² of Model 1.","output/tables/tbl-contribution.rds"
 "tbl-stratified","table","Physical activity slope in each obesity group, and the obesity gap in quality of life at three activity levels.","output/tables/tbl-stratified.rds"
 "tbl-influence","table","The 98 rows that cross at least one influence cut-off, ordered by the number of breaches across Models 1 and 2.","output/tables/tbl-influence.rds"
 "tbl-sensitivity","table","Coefficients of both models with and without the four ceiling rows.","output/tables/tbl-sensitivity.rds"
