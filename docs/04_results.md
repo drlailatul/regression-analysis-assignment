@@ -101,7 +101,8 @@ fitted line per group, and the number of people in each group.*
 Medians were 70.7 for QoL, 15.2 for years working and 4.4 for physical activity. In
 both groups the fitted line falls with years working and rises with physical
 activity. The line for the obese group lies below the line for the non-obese group
-in both scatter plots.
+in both of these plots. The lines for physical activity against years working are almost
+flat in both groups.
 
 ### fig-interaction
 

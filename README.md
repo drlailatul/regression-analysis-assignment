@@ -9,7 +9,7 @@ evidence about real workers.
 
 - **Report on Posit Connect:** *link to be added after publishing*
 - **Scope:** Dataset 1 (linear regression). The logistic regression part (Dataset 2)
-  will be added.
+  is submitted separately.
 
 ## Group members
 

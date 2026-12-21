@@ -163,4 +163,4 @@ brief, captions, references, and a link to the GitHub repository.
 ## Open points
 
 - Posit Connect server URL and who may view the page.
-- The brief sets both datasets. Confirm that submitting only Dataset 1 is agreed.
+- Dataset 2 (logistic regression) is submitted separately, outside this repository.

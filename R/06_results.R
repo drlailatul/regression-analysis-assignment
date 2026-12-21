@@ -568,13 +568,14 @@ plot_box <- function(var, data = qol_clean, label = axis_labels[[var]]) {
     geom_boxplot(width = 0.5, fill = NA, linewidth = 0.6, outliers = FALSE) +
     scale_group("colour", "shape") + labs(x = NULL, y = label)
 }
-plot_scatter <- function(var) {
-  ggplot(qol_clean, aes(.data[[var]], qol, colour = obesity,
+plot_scatter <- function(var, outcome = "qol") {
+  ggplot(qol_clean, aes(.data[[var]], .data[[outcome]], colour = obesity,
                         shape = obesity)) +
     geom_point(alpha = 0.35, size = 1.3) +
     geom_smooth(aes(fill = obesity), method = "lm", formula = y ~ x,
                 alpha = 0.15, linewidth = 1) +
-    scale_group("colour", "fill", "shape") + labs(x = axis_labels[[var]], y = axis_labels[["qol"]])
+    scale_group("colour", "fill", "shape") +
+    labs(x = axis_labels[[var]], y = axis_labels[[outcome]])
 }
 obesity_counts <- count(qol_clean, obesity)
 plot_bar <- ggplot(obesity_counts, aes(obesity, n, fill = obesity)) +
@@ -584,18 +585,20 @@ plot_bar <- ggplot(obesity_counts, aes(obesity, n, fill = obesity)) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
   scale_group("fill") + labs(x = NULL, y = "People")
 
+# Twelve columns let a row of four panels sit above two rows of three
 fig_eda <- plot_histogram("qol", 5) + plot_histogram("years_working", 4) +
-  plot_histogram("phys_activity", 1) +
+  plot_histogram("phys_activity", 1) + plot_bar +
   plot_box("qol") + plot_box("years_working") + plot_box("phys_activity") +
-  plot_scatter("years_working") + plot_scatter("phys_activity") + plot_bar +
-  plot_layout(ncol = 3) +
+  plot_scatter("years_working") + plot_scatter("phys_activity") +
+  plot_scatter("years_working", "phys_activity") +
+  plot_layout(design = "AAABBBCCCDDD\nEEEEFFFFGGGG\nHHHHIIIIJJJJ") +
   plot_annotation(tag_levels = "A")
 save_figure(
   fig_eda, "fig-eda",
   paste("Exploratory plots. A-C: histograms, with the median as a dashed line.",
-        "D-F: box plots by obesity group, with individual values. G-H: quality",
-        "of life against years working and physical activity, with a fitted",
-        "line and 95% confidence band per group. I: number of people in each",
+        "D: number of people in each obesity group. E-G: box plots by obesity",
+        "group, with individual values. H-J: scatter plots of each pair of",
+        "continuous variables, with a fitted line and 95% confidence band per",
         "group. Blue circles: not obese. Orange triangles: obese."),
   10, 10
 )

@@ -123,7 +123,7 @@ stopifnot(m2(int_term)$p >= 0.05, all(adjusted$p[adjusted$model == "Model 1"] < 
 **Code and data.** <https://github.com/drlailatul/regression-analysis-assignment>
 
 **Scope.** This report covers the linear regression part of the assignment
-(Dataset 1). The logistic regression part (Dataset 2) will be added later.
+(Dataset 1). The logistic regression part (Dataset 2) is submitted separately.
 :::
 
 ## Introduction {#sec-introduction}
@@ -292,7 +292,7 @@ against `r num(de("years_working", "not obese")$mean, 1)` years,
 ```{r}
 #| label: fig-eda
 #| fig-cap: !expr cap("fig-eda")
-#| fig-alt: "Nine panels: three histograms, three box plots by obesity, two scatter plots of quality of life with a fitted line per obesity group, and a bar plot of obesity."
+#| fig-alt: "Ten panels: three histograms, a bar plot of obesity, three box plots by obesity, and three scatter plots, one for each pair of continuous variables, with a fitted line per obesity group."
 pic("fig-eda")
 ```
 
@@ -301,7 +301,8 @@ In @fig-eda, the three continuous variables are roughly symmetric or mildly righ
 years working and `r num(de("phys_activity")$skewness)` for physical activity). No value
 lies beyond 1.5 × IQR from the quartiles. QoL rises with physical activity and falls
 slightly with years working in both groups, and the line for the obese group is lower
-throughout.
+throughout (panels H and I). Years working and physical activity show almost no
+relationship in either group (panel J).
 
 ### Correlations
 
