@@ -7,7 +7,7 @@ modifies the association between physical activity and QoL.
 **The data are simulated.** They describe no real people, and the results are not
 evidence about real workers.
 
-- **Report on Posit Connect:** *link to be added after publishing*
+- **Report on Posit Connect:** <https://01a2971f-82b8-d456-108a-b8b8fcda326c.share.connect.posit.cloud/>
 - **Scope:** Dataset 1 (linear regression). The logistic regression part (Dataset 2)
   is submitted separately.
 

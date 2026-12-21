@@ -17,7 +17,7 @@ is out of scope.
 | 5a. Results: tables and figures | Part E | `R/06_results.R`, `docs/04_results.md` | Done, awaiting review |
 | 5b. Interpretation | Part E | `docs/05_interpretation.md`, `R/07_interpretation_numbers.R` | Drafted, awaiting review |
 | 6a. Quarto report | Submission | `regression-analysis.qmd`, `references.bib` | Done; renders cleanly |
-| 6b. Posit Connect | Submission | Published page | Waiting for server URL and approval |
+| 6b. Posit Connect | Submission | Published page | Published on Posit Connect Cloud, open to anyone: <https://01a2971f-82b8-d456-108a-b8b8fcda326c.share.connect.posit.cloud/> |
 | 7. GitHub repository | Submission | public repo `regression-analysis-assignment` | Pushed to <https://github.com/drlailatul/regression-analysis-assignment> |
 
 ## Step 1: data generation
@@ -165,5 +165,4 @@ brief, captions, references, and a link to the GitHub repository.
 
 ## Open points
 
-- Posit Connect server URL and who may view the page.
 - Dataset 2 (logistic regression) is submitted separately, outside this repository.
