@@ -4,12 +4,11 @@
 .Rproj.user/
 Rplots.pdf
 
-# Quarto (the report is rebuilt with `quarto render`)
+# Quarto
 .quarto/
 *_files/
 *_cache/
 *.knit.md
-regression-analysis.html
 
 # Operating system and Office temporary files
 .DS_Store

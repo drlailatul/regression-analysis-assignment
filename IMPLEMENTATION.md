@@ -136,7 +136,8 @@ Raw results only; interpretation belongs to step 5.
 - A clean copy without `data/` or `output/` was rebuilt with the README commands. The
   data, tables and figures matched.
 - After any change, rerun the scripts and `quarto render`, then update the published page.
-- The lecturer's brief (`.docx`) and the rendered HTML are left out of the repository.
+- The lecturer's brief (`.docx`) is left out of the repository. The rendered HTML is included,
+  so render before each commit that changes the report.
 
 ## Steps 2-7: what the brief asks for
 

@@ -53,6 +53,7 @@ The seeds are fixed, so the data and results are the same each time.
 | Path | Contents |
 |---|---|
 | `regression-analysis.qmd` | The report; its results are read from `output/` |
+| `regression-analysis.html` | The rendered report; download it and open it in a browser |
 | `references.bib` | Literature and software references |
 | `R/00_design_check.R` | Simulation of what this design can detect |
 | `R/01_generate_data.R` | Generates the data and its documentation |
