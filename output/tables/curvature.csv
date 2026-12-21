@@ -1,0 +1,7 @@
+"group","x","max_gap_qol"
+"overall","years_working",0.84
+"overall","phys_activity",1.22
+"not obese","years_working",1.02
+"not obese","phys_activity",1.57
+"obese","years_working",0.87
+"obese","phys_activity",2.44

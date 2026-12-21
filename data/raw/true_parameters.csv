@@ -1,0 +1,7 @@
+"term","true_value","description"
+"(Intercept)",64,"Expected qol: not obese, 0 years worked, 0 activity"
+"years_working",-0.15,"Change in qol per extra year worked"
+"phys_activity",2.5,"Change in qol per activity point, not obese"
+"obesityobese",-15,"Obese minus not obese, at 0 activity"
+"phys_activity:obesityobese",1.5,"Extra change in qol per activity point, obese vs not obese"
+"sigma",10,"Residual standard deviation"

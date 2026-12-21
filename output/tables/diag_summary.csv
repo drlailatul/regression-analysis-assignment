@@ -1,0 +1,7 @@
+"model","quantity","value"
+"Model 1","max_loess_distance",1.52801388373206
+"Model 2","max_loess_distance",1.44553830916634
+"Model 1","max_loess_distance_row_order",2.37312435534131
+"Model 2","max_loess_distance_row_order",2.40208559261665
+"Model 1","single_removals_crossing_p05",0
+"Model 2","single_removals_crossing_p05",27

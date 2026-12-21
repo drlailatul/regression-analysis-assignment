@@ -1,0 +1,5 @@
+"term","adjusted_for","crude_b","adjusted_b","percent_change"
+"years_working","obesity",-0.21302107285473,-0.157736741376487,-25.9525176253076
+"years_working","phys_activity",-0.21302107285473,-0.216811513456808,1.77937353862778
+"obesity","years_working",-9.12664365832608,-8.62061221543015,-5.5445513360686
+"obesity","phys_activity",-9.12664365832608,-8.49394000190456,-6.9324899723056

@@ -1,0 +1,5 @@
+"model","test","statistic","df","p"
+"Model 1","Shapiro-Wilk",0.996548735657438,NA,0.548450057405561
+"Model 1","Breusch-Pagan",1.44303668627141,3,0.695478418232526
+"Model 2","Shapiro-Wilk",0.996509899417067,NA,0.537890412287581
+"Model 2","Breusch-Pagan",1.56196104597204,4,0.815612059179388

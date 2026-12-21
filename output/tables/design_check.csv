@@ -1,0 +1,13 @@
+"quantity","true_value","average"
+"(Intercept)",64,64.05
+"years_working",-0.15,-0.149
+"phys_activity",2.5,2.479
+"obesityobese",-15,-14.958
+"phys_activity:obesityobese",1.5,1.487
+"sigma",10,9.934
+"r_squared",NA,0.375
+"power_years_working",NA,0.799
+"power_interaction",NA,0.674
+"n_cut_off",NA,2.759
+"proportion_obese",NA,0.23
+"mean_qol",NA,70.475

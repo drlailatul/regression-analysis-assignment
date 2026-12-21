@@ -1,0 +1,8 @@
+"model","term","vif","flag"
+"Model 1","years_working",1.02120439733241,FALSE
+"Model 1","phys_activity",1.00275866711544,FALSE
+"Model 1","obesity",1.02377857581293,FALSE
+"Model 2, activity centred","years_working",1.02288778856073,FALSE
+"Model 2, activity centred","phys_activity",1.29676707064698,FALSE
+"Model 2, activity centred","obesity",1.02726721678742,FALSE
+"Model 2, activity centred","phys_activity:obesity",1.30282380736143,FALSE

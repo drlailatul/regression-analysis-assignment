@@ -1,0 +1,20 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+
+# Quarto (the report is rebuilt with `quarto render`)
+.quarto/
+*_files/
+*_cache/
+*.knit.md
+regression-analysis.html
+
+# Operating system and Office temporary files
+.DS_Store
+Thumbs.db
+~$*
+
+# The lecturer's brief is not ours to share
+*.docx

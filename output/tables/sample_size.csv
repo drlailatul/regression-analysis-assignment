@@ -1,0 +1,3 @@
+"model","m","n","cases_per_predictor","needed_overall","needed_coefficients","enough"
+"Model 1",3,400,133.333333333333,74,107,TRUE
+"Model 2",4,400,100,82,108,TRUE

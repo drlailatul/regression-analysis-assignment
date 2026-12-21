@@ -1,0 +1,6 @@
+"quantity","true_value","estimate","ci_low","ci_high","ci_covers_truth"
+"Activity slope, not obese",2.5,2.82509529685962,2.24126278260635,3.40892781111289,TRUE
+"Activity slope, obese",4,2.34482429112885,1.26477527588463,3.42487330637308,FALSE
+"Obesity gap at activity 2.5",-11.25,-7.11817152287995,-10.3416305767181,-3.89471246904176,FALSE
+"Obesity gap at activity 5",-7.5,-8.31884903720687,-10.8876774768024,-5.75002059761131,TRUE
+"Obesity gap at activity 7.5",-3.75,-9.51952655153379,-14.1739455338073,-4.86510756926032,FALSE

@@ -1,0 +1,14 @@
+"setting","value"
+"seed",2026
+"n",400
+"years_max",40
+"years_shape1",1.3
+"years_shape2",2
+"pa_max",10
+"pa_shape1",2.2
+"pa_shape2",2.8
+"obesity_baseline",0.22
+"obesity_logor_pa",-0.2
+"obesity_logor_years",0.025
+"n_cut_at_0",0
+"n_cut_at_100",4
